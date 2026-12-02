@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080b">
+  <meta name="description" content="Step-by-step RpAdmin setup guide for your MTA:SA server.">
+  <title>RpAdmin Docs — Setup your MTA server</title>
+  <link rel="icon" href="./assets/logo.gif" type="image/gif">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="https://rpadmin.mtarg.xyz/" aria-label="RpAdmin home">
+      <img src="./assets/logo.gif" alt="">
+      <span>RpAdmin <small>DOCUMENTATION</small></span>
+    </a>
+    <nav class="top-links" aria-label="Main navigation">
+      <a class="active" href="#quickstart">Guides</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="https://rpadmin.mtarg.xyz/">Control panel <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#quickstart">Guides</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="https://rpadmin.mtarg.xyz/">Control panel ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> MTA:SA SERVER GUIDE</div>
+        <h1>Get your server<br><span>under control.</span></h1>
+        <p>Install the RpAdmin connector, link your MTA server, and manage it from the web. Follow these steps in order — no inbound ports or complicated tools needed.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#quickstart">Start setup <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="https://rpadmin.mtarg.xyz/">Open RpAdmin <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-facts">
+          <span><b>01</b> Create a panel</span>
+          <span><b>02</b> Install connector</span>
+          <span><b>03</b> Go online</span>
+        </div>
+      </div>
+      <button class="hero-shot image-button" type="button" data-image="./assets/photos/dashboard.svg" data-caption="RpAdmin dashboard overview. Open the panel to create your server.">
+        <img src="./assets/photos/dashboard.svg" alt="Illustration of the RpAdmin dashboard" fetchpriority="high">
+        <span class="shot-caption"><span class="live-dot"></span> YOUR SERVER. MANAGED FROM THE WEB.</span>
+        <span class="zoom-hint" aria-hidden="true">View image ↗</span>
+      </button>
+    </section>
+
+    <div class="docs-layout">
+      <aside class="sidebar" aria-label="Documentation sections">
+        <div class="sidebar-label">GETTING STARTED</div>
+        <a class="side-link active" href="#quickstart"><span>01</span> Quick start</a>
+        <a class="side-link" href="#create-server"><span>02</span> Create a server</a>
+        <a class="side-link" href="#install"><span>03</span> Install connector</a>
+        <a class="side-link" href="#configure"><span>04</span> Configure &amp; ACL</a>
+        <a class="side-link" href="#launch"><span>05</span> Start &amp; verify</a>
+        <div class="sidebar-label sidebar-spaced">HELP</div>
+        <a class="side-link" href="#troubleshooting"><span>?</span> Troubleshooting</a>
+        <div class="sidebar-card">
+          <div class="sidebar-icon">↗</div>
+          <strong>Already set up?</strong>
+          <p>Jump into your live server panel.</p>
+          <a href="https://rpadmin.mtarg.xyz/dashboard">Open dashboard</a>
+        </div>
+        <div class="sidebar-foot">RpAdmin <span>·</span> Dev By Royalputo</div>
+      </aside>
+
+      <article class="docs-content">
+        <div class="breadcrumb"><a href="https://rpadmin.mtarg.xyz/">RpAdmin</a><span>/</span><span>Guides</span><span>/</span><b>MTA server setup</b></div>
+        <section class="doc-section" id="quickstart">
+          <div class="section-kicker">QUICK START <span>5 MIN READ</span></div>
+          <h2>Before you begin</h2>
+          <p class="section-lead">Have these ready so setup goes smoothly:</p>
+          <div class="prerequisites">
+            <div class="prereq"><span class="check">✓</span><span><b>An RpAdmin account</b><small>Create one free at rpadmin.mtarg.xyz.</small></span></div>
+            <div class="prereq"><span class="check">✓</span><span><b>Access to your MTA server files</b><small>Game panel, FTP, or direct file access.</small></span></div>
+            <div class="prereq"><span class="check">✓</span><span><b>Permission to edit acl.xml</b><small>Required to let the connector perform admin actions.</small></span></div>
+          </div>
+          <div class="callout info"><span class="callout-icon">i</span><p><b>Keep your server key private.</b> RpAdmin shows it once when you create a server. Never post it in screenshots, public repositories, or chat. If exposed, rotate it from that server's Settings.</p></div>
+        </section>
+
+        <section class="doc-section" id="create-server">
+          <div class="section-kicker">STEP 01</div>
+          <h2>Create your server in RpAdmin</h2>
+          <p>Sign in to the <a href="https://rpadmin.mtarg.xyz/">RpAdmin panel</a>, open your Dashboard, then choose <b>Create server</b>.</p>
+          <ol class="step-list">
+            <li><span>1</span><p>Enter a name for your MTA server and select its operating system.</p></li>
+            <li><span>2</span><p>Click <b>Create server</b>. RpAdmin creates a private panel for that server.</p></li>
+            <li><span>3</span><p>Copy the <b>server key</b> and the generated <code>shared/config.lua</code> snippet before closing the dialog. The key is only shown once.</p></li>
+          </ol>
+          <figure class="product-shot">
+            <img src="./assets/photos/dashboard.svg" alt="Illustration of the RpAdmin server dashboard">
+            <figcaption>Your server list and panel entry are available from the dashboard.</figcaption>
+          </figure>
+        </section>
+
+        <section class="doc-section" id="install">
+          <div class="section-kicker">STEP 02</div>
+          <h2>Install the connector resource</h2>
+          <p>Download the official resource archive, then upload and extract it in your MTA server's resources directory.</p>
+          <a class="download-card" href="https://rpadmin.mtarg.xyz/rp_admin.zip">
+            <span class="download-icon">↓</span>
+            <span><b>Download rp_admin.zip</b><small>Official RpAdmin MTA connector</small></span>
+            <span class="download-arrow">↗</span>
+          </a>
+          <ol class="step-list">
+            <li><span>1</span><p>Extract the archive. It should contain a folder named <code>rp_admin</code>.</p></li>
+            <li><span>2</span><p>Upload that folder to <code>mods/deathmatch/resources/[admin]/</code> on your MTA server.</p></li>
+            <li><span>3</span><p>Confirm the final path is <code>resources/[admin]/rp_admin/meta.xml</code>. Avoid accidentally creating <code>rp_admin/rp_admin/</code>.</p></li>
+          </ol>
+          <div class="path-card"><span class="path-label">EXPECTED RESOURCE PATH</span><code>&lt;MTA server&gt;/mods/deathmatch/resources/[admin]/rp_admin/</code></div>
+        </section>
+
+        <section class="doc-section" id="configure">
+          <div class="section-kicker">STEP 03</div>
+          <h2>Paste your server configuration</h2>
+          <p>Open <code>rp_admin/shared/config.lua</code> in your host's file manager. Replace its contents with the exact snippet from the RpAdmin create-server dialog.</p>
+          <div class="code-window">
+            <div class="code-toolbar"><span><i></i><i></i><i></i> config.lua</span><button class="copy-button" type="button" data-copy="config">Copy example</button></div>
+            <pre><code id="config-code">RP_ADMIN = {
+  url = "https://rpadmin.mtarg.xyz",
+  serverKey = "PASTE_YOUR_PRIVATE_KEY",
+  serverId = "YOUR_SERVER_ID",
+  serverUuid = "YOUR_SERVER_UUID",
+  panelUrl = "https://rpadmin.mtarg.xyz",
+  pollInterval = 3000,
+  snapshotInterval = 20000,
+  eventFlushInterval = 5000,
+  logChat = true,
+  showStatusLabel = true,
+  debug = false,
+}</code></pre>
+          </div>
+          <div class="callout warning"><span class="callout-icon">!</span><p><b>Use the generated snippet, not the example values above.</b> Keep <code>serverKey</code> private and do not commit your real <code>config.lua</code> to a public GitHub repository.</p></div>
+          <h3 class="subheading">Give the resource its ACL permissions</h3>
+          <p>Open <code>mods/deathmatch/acl.xml</code>. Add the <code>RpAdmin</code> group and ACL entries below inside the existing ACL document (do not create a second root element).</p>
+          <div class="code-window">
+            <div class="code-toolbar"><span><i></i><i></i><i></i> acl.xml</span><button class="copy-button" type="button" data-copy="acl">Copy ACL snippet</button></div>
+            <pre><code id="acl-code">&lt;group name="RpAdmin"&gt;
+  &lt;object name="resource.rp_admin"&gt;&lt;/object&gt;
+  &lt;acl name="RpAdmin"&gt;&lt;/acl&gt;
+&lt;/group&gt;
+&lt;acl name="RpAdmin"&gt;
+  &lt;right name="function.kickPlayer" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.banPlayer" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.setPlayerMuted" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.setElementFrozen" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.startResource" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.stopResource" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.restartResource" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.refreshResources" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.getBans" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.removeBan" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.setServerName" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.setMaxPlayers" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.aclList" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.aclGetGroup" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.aclSetRight" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.aclCreateGroup" access="true"&gt;&lt;/right&gt;
+  &lt;right name="function.takePlayerScreenShot" access="true"&gt;&lt;/right&gt;
+&lt;/acl&gt;</code></pre>
+          </div>
+          <div class="callout info"><span class="callout-icon">i</span><p>These permissions allow the connector to carry out panel actions. Only grant them to the <code>resource.rp_admin</code> object; do not add them to the public <code>Default</code> group.</p></div>
+        </section>
+
+        <section class="doc-section" id="launch">
+          <div class="section-kicker">STEP 04</div>
+          <h2>Start the resource and verify</h2>
+          <ol class="step-list">
+            <li><span>1</span><p>Save both files. In the MTA server console run <code>refresh</code>, then <code>start rp_admin</code>.</p></li>
+            <li><span>2</span><p>Restart the MTA server after changing <code>acl.xml</code> so the new permissions are loaded.</p></li>
+            <li><span>3</span><p>Open the server in RpAdmin. Its status should change to <b>online</b> within about 10 seconds.</p></li>
+          </ol>
+          <figure class="product-shot compact">
+            <img src="./assets/photos/players.svg" alt="Illustration of player management in RpAdmin">
+            <figcaption>When connected, the server panel shows live server data and management tools.</figcaption>
+          </figure>
+          <div class="callout success"><span class="callout-icon">✓</span><p><b>Connected!</b> You can now open the server panel and manage players, resources, bans, staff, and activity.</p></div>
+          <details class="optional">
+            <summary>Optional: make RpAdmin start automatically</summary>
+            <p>Once you have confirmed the connector works, edit <code>mods/deathmatch/mtaserver.conf</code>. Set the old <code>admin</code> resource to <code>startup="0"</code> and <code>rp_admin</code> to <code>startup="1"</code>. Keep the old resource installed as a rollback option.</p>
+            <pre><code>&lt;resource src="admin" startup="0" protected="0" /&gt;
+&lt;resource src="rp_admin" startup="1" protected="1" /&gt;</code></pre>
+          </details>
+        </section>
+
+        <section class="doc-section" id="troubleshooting">
+          <div class="section-kicker">NEED A HAND?</div>
+          <h2>Troubleshooting</h2>
+          <div class="trouble-grid">
+            <details class="trouble-card">
+              <summary>Server still shows offline</summary>
+              <p>Check that <code>serverKey</code>, <code>serverId</code>, and <code>serverUuid</code> in <code>shared/config.lua</code> match the generated panel snippet. Then run <code>restart rp_admin</code> and check the MTA server console for connector errors.</p>
+            </details>
+            <details class="trouble-card">
+              <summary>Resource says it cannot start</summary>
+              <p>Verify the resource path ends in <code>resources/[admin]/rp_admin/meta.xml</code>, run <code>refresh</code>, and check the server console for a missing-file or ACL error.</p>
+            </details>
+            <details class="trouble-card">
+              <summary>Kick, ban, or resource controls fail</summary>
+              <p>Confirm the matching <code>function.*</code> rights are in the <code>RpAdmin</code> ACL, the resource object is attached to that ACL, and restart the MTA server after editing <code>acl.xml</code>.</p>
+            </details>
+            <details class="trouble-card">
+              <summary>Server key was lost or exposed</summary>
+              <p>Open that server's <b>Settings</b> in RpAdmin, rotate the server key, paste the newly generated configuration into <code>shared/config.lua</code>, and restart the resource. Do not keep using an exposed key.</p>
+            </details>
+          </div>
+          <a class="support-link" href="https://rpadmin.mtarg.xyz/">Still stuck? Open your RpAdmin panel <span aria-hidden="true">↗</span></a>
+        </section>
+        <footer class="doc-footer">
+          <a class="brand footer-brand" href="https://rpadmin.mtarg.xyz/"><img src="./assets/logo.gif" alt=""><span>RpAdmin <small>Dev By Royalputo</small></span></a>
+          <span>Built for MTA:SA server owners.</span>
+          <a href="#quickstart">Back to top ↑</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <dialog class="image-dialog" aria-label="Screenshot preview">
+    <button class="dialog-close" type="button" aria-label="Close image">×</button>
+    <img alt="">
+    <p></p>
+  </dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
